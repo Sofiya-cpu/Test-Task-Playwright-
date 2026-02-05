@@ -12,6 +12,9 @@ A feature release tracking application for the QA Engineer test task.
 ### Running the Application
 
 ```bash
+# Copy environment file
+cp .env.example .env
+
 # Start all services
 docker-compose up -d
 
