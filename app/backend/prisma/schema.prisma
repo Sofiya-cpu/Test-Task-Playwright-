@@ -1,0 +1,105 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  DEVELOPER
+  VIEWER
+}
+
+enum FeatureStatus {
+  DRAFT
+  IN_PROGRESS
+  READY
+  RELEASED
+}
+
+enum FeaturePriority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum DeploymentStatus {
+  PENDING
+  IN_PROGRESS
+  SUCCESS
+  FAILED
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  password     String
+  name         String
+  role         Role     @default(DEVELOPER)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  features     Feature[]
+  notifications Notification[]
+  releases     Release[]
+}
+
+model Feature {
+  id          String        @id @default(uuid())
+  title       String        // BUG: No validation - can be empty string
+  description String?
+  status      FeatureStatus @default(DRAFT)
+  priority    FeaturePriority @default(MEDIUM)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?     // Soft delete
+
+  userId      String
+  user        User          @relation(fields: [userId], references: [id])
+
+  releaseId   String?
+  release     Release?      @relation(fields: [releaseId], references: [id])
+}
+
+model Release {
+  id          String           @id @default(uuid())
+  name        String
+  description String?
+  targetDate  DateTime
+  deployedAt  DateTime?
+  status      DeploymentStatus @default(PENDING)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  userId      String
+  user        User             @relation(fields: [userId], references: [id])
+
+  features    Feature[]
+  deployments Deployment[]
+}
+
+model Deployment {
+  id          String           @id @default(uuid())
+  status      DeploymentStatus @default(PENDING)
+  startedAt   DateTime         @default(now())
+  completedAt DateTime?
+  logs        String?
+
+  releaseId   String
+  release     Release          @relation(fields: [releaseId], references: [id])
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  title     String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+}
