@@ -1,0 +1,45 @@
+# Internal evaluation docs (not for candidates)
+EVALUATION_GUIDE.md
+
+# Claude Code config
+.claude/
+
+# Planning files (internal working docs)
+task_plan.md
+findings.md
+progress.md
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+.output/
+.nuxt/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Docker
+.docker/
+
+# Test artifacts
+test-results/
+playwright-report/
