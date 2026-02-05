@@ -18,10 +18,11 @@ dist/
 .output/
 .nuxt/
 
-# Environment files
+# Environment files (except app/.env which has test credentials)
 .env
 .env.local
 .env.*.local
+!app/.env
 
 # IDE
 .idea/
