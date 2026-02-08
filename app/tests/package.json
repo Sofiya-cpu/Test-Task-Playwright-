@@ -5,15 +5,23 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "compile": "tsc -p tsconfig.json"
+    "compile": "tsc -p tsconfig.json",
+    "test:e2e:headed": "playwright test folder/e2e --headed",
+    "test:broken": "playwright test broken",
+    "test:api": "playwright test folder/api",
+    "test:all": "playwright test --headed"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+    "@faker-js/faker": "^10.3.0",
     "@playwright/test": "^1.58.2",
     "@types/node": "^25.2.2",
     "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "faker": "^6.6.6"
   }
 }

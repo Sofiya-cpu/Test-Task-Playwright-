@@ -1,4 +1,4 @@
-version: '3.8'
+version: "3.8"
 
 # Test application for QA candidates
 # Run: docker-compose up -d
@@ -47,9 +47,9 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-    volumes:
-      - ./backend:/app
-      - /app/node_modules
+  #    volumes:
+  #      - ./backend:/app
+  #      - /app/node_modules
 
   frontend:
     build:

@@ -12,19 +12,19 @@ export class NotificationsController {
 
   @Get()
   @ApiOperation({ summary: 'Get all notifications for current user' })
-  findAll(@Request() req) {
+  findAll(@Request() req: any) {
     return this.notificationsService.findAll(req.user.userId);
   }
 
   @Patch(':id/read')
   @ApiOperation({ summary: 'Mark a notification as read' })
-  markAsRead(@Request() req, @Param('id') id: string) {
+  markAsRead(@Request() req: any, @Param('id') id: string) {
     return this.notificationsService.markAsRead(req.user.userId, id);
   }
 
   @Patch('read-all')
   @ApiOperation({ summary: 'Mark all notifications as read' })
-  markAllAsRead(@Request() req) {
+  markAllAsRead(@Request() req: any) {
     return this.notificationsService.markAllAsRead(req.user.userId);
   }
 }

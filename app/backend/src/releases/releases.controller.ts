@@ -22,7 +22,7 @@ export class ReleasesController {
 
   @Post()
   @ApiOperation({ summary: 'Create a new release' })
-  create(@Request() req, @Body() dto: CreateReleaseDto) {
+  create(@Request() req: any, @Body() dto: CreateReleaseDto) {
     return this.releasesService.create(req.user.userId, dto);
   }
 

@@ -16,9 +16,10 @@ test.describe("Features API", () => {
     authToken = await getAuthToken(request);
   });
 
-  test.afterAll(async ({ request }) => {
+  test.afterEach(async ({ request }) => {
     if (featureId) {
       await deleteFeatureById(request, featureId, authToken);
+      featureId = "";
     }
   });
 
@@ -66,9 +67,10 @@ test.describe("Features API", () => {
     expect(feature.user.email, "User email should be defined").toBeDefined();
   });
 
-  test("should retrieve the feature", async ({ request }) => {
-    const featureTitle = "Test Feature";
+  test("User can retrieve the feature", async ({ request }) => {
+    const featureTitle = "Retrieved Feature";
     const featureDescription = "Automated test";
+
     const { response, feature } = await createFeature(request, authToken, {
       title: featureTitle,
       description: featureDescription,
@@ -80,32 +82,48 @@ test.describe("Features API", () => {
 
     expect(response.status()).toBe(201);
 
-    const { response: getResponse, data: getFeatureId } = await getFeatureById(
-      request,
-      featureId,
-      authToken,
-    );
+    const { response: getResponse, data: retrievedFeature } =
+      await getFeatureById(request, featureId, authToken);
 
-    expect(response.status(), "Status should be success 201").toBe(201);
-    expect(feature.id, "Feature Id should be retrieved").toBe(featureId);
-    expect(feature.title).toBe(featureTitle);
-    expect(feature.description, "Feature description should match").toBe(
-      featureDescription,
+    expect(getResponse.status(), "Status should be success 200").toBe(200);
+
+    expect(retrievedFeature.id, "Feature Id should be retrieved").toBe(
+      featureId,
     );
-    expect(feature.status, "Feature status should be DRAFT").toBe(
+    expect(retrievedFeature.title).toBe(featureTitle);
+    expect(
+      retrievedFeature.description,
+      "Feature description should match",
+    ).toBe(featureDescription);
+    expect(retrievedFeature.status, "Feature status should be DRAFT").toBe(
       FeatureStatus.DRAFT,
     );
-    expect(feature.priority, "Feature priority should be MEDIUM").toBe(
+    expect(retrievedFeature.priority, "Feature priority should be MEDIUM").toBe(
       FeaturePriority.MEDIUM,
     );
-    expect(feature.createdAt, "CreatedAt should be defined").toBeDefined();
-    expect(feature.updatedAt, "UpdatedAt should be defined").toBeDefined();
-    expect(feature.deletedAt, "DeletedAt should be null").toBeNull();
-    expect(feature.userId, "UserId should be defined").toBeDefined();
-    expect(feature.releaseId, "ReleaseId should be null").toBeNull();
-    expect(feature.user, "User object should be defined").toBeDefined();
-    expect(feature.user.id, "User id should be defined").toBeDefined();
-    expect(feature.user.name, "User name should be defined").toBeDefined();
-    expect(feature.user.email, "User email should be defined").toBeDefined();
+    expect(
+      retrievedFeature.createdAt,
+      "CreatedAt should be defined",
+    ).toBeDefined();
+    expect(
+      retrievedFeature.updatedAt,
+      "UpdatedAt should be defined",
+    ).toBeDefined();
+    expect(retrievedFeature.deletedAt, "DeletedAt should be null").toBeNull();
+    expect(retrievedFeature.userId, "UserId should be defined").toBeDefined();
+    expect(retrievedFeature.releaseId, "ReleaseId should be null").toBeNull();
+    expect(
+      retrievedFeature.user,
+      "User object should be defined",
+    ).toBeDefined();
+    expect(retrievedFeature.user.id, "User id should be defined").toBeDefined();
+    expect(
+      retrievedFeature.user.name,
+      "User name should be defined",
+    ).toBeDefined();
+    expect(
+      retrievedFeature.user.email,
+      "User email should be defined",
+    ).toBeDefined();
   });
 });

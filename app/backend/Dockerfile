@@ -1,22 +1,22 @@
 FROM node:20-alpine
 
+# Install OpenSSL for Prisma
+RUN apk add --no-cache openssl
+
 WORKDIR /app
 
-# Install dependencies
 COPY package*.json ./
+
 RUN npm install
 
-# Copy source
 COPY . .
 
-# Generate Prisma client
 RUN npx prisma generate
 
-# Build
 RUN npm run build
 
 # Expose port
 EXPOSE 3001
 
-# Start command with migrations and seeding
-CMD ["sh", "-c", "npx prisma migrate deploy && npm run db:seed && npm run start:prod"]
+# Run migrations and start
+CMD ["sh", "-c", "npx prisma migrate deploy && node dist/src/main"]

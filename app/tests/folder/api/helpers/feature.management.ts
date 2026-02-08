@@ -6,9 +6,7 @@ export async function deleteFeatureById(
   id: string,
   authToken: string,
 ): Promise<void> {
-  const url = endpoints.deleteFeature.replace("{id}", id);
-
-  await request.delete(url, {
+  await request.delete(endpoints.deleteFeature(id), {
     headers: {
       Authorization: `Bearer ${authToken}`,
     },
